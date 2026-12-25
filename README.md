@@ -30,3 +30,17 @@ not yet statistically significant.
     python collect.py
     python train.py
     python report.py
+
+## Dashboard
+    python -m streamlit run dashboard.py
+
+Needs Ollama running with the model `qwen2.5-coder:1.5b`.
+
+## Real project test
+Run on python-slugify (v6.1.2 to v8.0.4). It found changed functions and their
+callers, and exposed a missed case (calls made outside any function), now fixed.
+Ranking accuracy on real code has not been evaluated.
+
+## Further limitations
+- Calls on object variables (`cart.total()`) are not linked.
+- Ranking and verification cover top-level functions only, not class methods.
