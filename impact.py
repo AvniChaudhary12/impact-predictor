@@ -102,6 +102,14 @@ def changed_functions(old, new):
     return changes
 
 
+def module_level(trees):
+    """Code outside any function or class, as one caller per file."""
+    skip = FUNCTIONS + (ast.ClassDef,)
+    return {f"{module}.<module>": ast.Module(
+                body=[n for n in tree.body if not isinstance(n, skip)], type_ignores=[])
+            for module, tree in trees.items()}
+
+
 def main():
     if len(sys.argv) != 3:
         sys.exit("Use: python impact.py <old_folder> <new_folder>")
@@ -113,7 +121,9 @@ def main():
         print("No functions changed.")
         return
 
-    graph = nx.compose(build_graph(old_trees, old), build_graph(new_trees, new))
+    graph = nx.compose(
+        build_graph(old_trees, {**old, **module_level(old_trees)}),
+        build_graph(new_trees, {**new, **module_level(new_trees)}))
 
     for name, status in changes.items():
         print(f"\n{status}: {name}")
