@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [master]
+
+jobs:
+  test-and-rank:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt pytest
+      - name: Run tests
+        run: python -m pytest -q tests
+      - name: Rank what to test
+        run: |
+          git worktree add ../previous HEAD~1
+          python rank.py ../previous .
