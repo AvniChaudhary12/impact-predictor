@@ -1,4 +1,5 @@
 # Impact Predictor
+![CI](https://github.com/AvniChaudhary12/impact-predictor/actions/workflows/impact.yml/badge.svg)
 
 Predicts which Python functions will behave differently after a code change,
 so they can be tested first.
