@@ -1,0 +1,6 @@
+venv
+.git
+work
+real
+real_projects
+__pycache__

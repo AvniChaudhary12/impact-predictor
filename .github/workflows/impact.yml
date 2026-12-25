@@ -20,3 +20,11 @@ jobs:
         run: |
           git worktree add ../previous HEAD~1
           python rank.py ../previous .
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t impact-predictor .
+      - name: Run inside an isolated container (no network)
+        run: docker run --rm --network none impact-predictor
