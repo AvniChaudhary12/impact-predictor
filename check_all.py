@@ -38,8 +38,10 @@ def main():
             diff = [(i, a, b) for i, a, b in zip(inputs, before, after) if a != b]
             status = "DIFFERENT" if diff else "SAME"
             print(f"{status:<13} {target} ({len(diff)}/{len(inputs)})")
-            for i, a, b in diff:
+            for i, a, b in diff[:3]:
                 print(f"    input={i}  old={a}  new={b}")
+            if len(diff) > 3:
+                print(f"    ... and {len(diff) - 3} more")
 
 
 if __name__ == "__main__":
