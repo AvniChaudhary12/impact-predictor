@@ -61,3 +61,9 @@ Functions without usable inputs were left out.
 
     python -m pip install humanize==4.9.0
     python real_test.py
+
+## Experiment: CodeBERT similarity
+Adding the CodeBERT similarity between the changed and tested function lowered
+AUC on humanize from 0.71 to 0.66 (95% range of the difference: -0.11 to -0.00,
+borderline). The feature is not used in the final model.
+`codebert_test.py` needs torch and transformers.
