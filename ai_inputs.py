@@ -52,12 +52,12 @@ def ask_ai(source, name, required, total):
     )
     body = json.dumps({
         "model": MODEL, "prompt": prompt, "format": SCHEMA,
-        "stream": False, "options": {"temperature": 0.2},
+        "stream": False, "options": {"temperature": 0.2, "num_predict": 600},
     }).encode()
     request = urllib.request.Request(URL, body, {"Content-Type": "application/json"})
     for _ in range(3):
         try:
-            with urllib.request.urlopen(request, timeout=300) as response:
+            with urllib.request.urlopen(request, timeout=120) as response:
                 answer = json.loads(json.load(response)["response"])
             good = [a for a in answer["inputs"]
                     if isinstance(a, list) and required <= len(a) <= total]
@@ -65,6 +65,8 @@ def ask_ai(source, name, required, total):
                 return good
         except (ValueError, KeyError, TypeError):
             pass  # bad answer from the model, try again
+        except TimeoutError:
+            print('  AI too slow, trying again')
         except OSError as error:
             sys.exit(f"Could not reach Ollama. Is it running? ({error})")
     return []
@@ -120,6 +122,9 @@ def main():
             if required <= 1 <= total and texts <= len(candidates) / 2:
                 candidates += [[v] for v in numbers] + [[[v]] for v in numbers]
         inputs = useful(old_dir, new_dir, module, name, candidates)
+        if len(inputs) < 5 and required <= 1 <= total:
+            candidates += [[v] for v in numbers]
+            inputs = useful(old_dir, new_dir, module, name, candidates)
         if inputs:
             file.write_text(json.dumps(inputs), encoding="utf-8")
             print(f"SAVED   {target} ({len(inputs)} inputs)")
