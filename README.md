@@ -45,3 +45,19 @@ Ranking accuracy on real code has not been evaluated.
 ## Further limitations
 - Calls on object variables (`cart.total()`) are not linked.
 - Ranking and verification cover top-level functions only, not class methods.
+
+## Evaluation on a real library
+The model was trained only on the small example projects and tested on
+humanize 4.9.0, which it had never seen (200 mutants, 322 rows).
+
+| Method        | AUC  |
+|---------------|------|
+| Distance rule | 0.67 |
+| ML model      | 0.71 |
+
+95% bootstrap range for (ML - rule), resampling mutants: +0.01 to +0.08.
+This is one library with artificial bugs, so it may not hold for other code.
+Functions without usable inputs were left out.
+
+    python -m pip install humanize==4.9.0
+    python real_test.py

@@ -2,6 +2,7 @@
 import ast
 import json
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -67,6 +68,9 @@ def ask_ai(source, name, required, total):
             pass  # bad answer from the model, try again
         except TimeoutError:
             print('  AI too slow, trying again')
+        except urllib.error.HTTPError as error:
+            print(f'  Ollama error {error.code}, waiting and trying again')
+            time.sleep(15)
         except OSError as error:
             sys.exit(f"Could not reach Ollama. Is it running? ({error})")
     return []
