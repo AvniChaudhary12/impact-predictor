@@ -1,0 +1,12 @@
+{
+  "name": "impact-predictor",
+  "displayName": "Impact Predictor",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "impact.rank", "title": "Impact Predictor: Rank what to test" }
+    ]
+  }
+}
